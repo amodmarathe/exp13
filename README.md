@@ -6,30 +6,44 @@ PRN: 25070123073
 
 Experiment 13: Preprocessing datasets and dealing with missing values.
 
-Summary of Python Functions & Methods Used
-1. Data Inspection & Discovery
-df.isna() / df.isnull(): Returns a boolean DataFrame where True indicates missing values (NaN).
+# AIM
+To perform data wrangling and preprocessing on a dataset using Python libraries like Pandas and NumPy, including handling missing values, cleaning inconsistent data, and transforming data into a proper format.
+# THEORY
+Data wrangling (also called data cleaning) is the process of transforming raw data into a clean and usable format. In this experiment, various functions of Pandas and NumPy are used to identify, handle, and correct data issues.
+-Libraries Used pandas (pd) → Used for data manipulation and analysis. numpy (np) → Used for numerical operations and handling missing values (NaN).
+-Functions Used and Explanation
 
-df.notna(): The inverse of isna(); returns True for existing data points.
+pd.DataFrame() Used to create a DataFrame from structured data (like dictionary).
 
-df.isna().sum(axis=1): Calculates the count of missing values per row.
+np.nan Represents missing or undefined values in the dataset.
 
-2. Handling Missing Values
-df.dropna(): Removes any rows (or columns) that contain at least one NaN value.
+isna() Detects missing values (NaN). Returns True where value is missing.
 
-df.fillna(value): Replaces missing values with a specific constant (e.g., "0").
+notna() Opposite of isna(). Returns True where values are present.
 
-df.fillna(df.mean()): Imputes missing numerical data by replacing NaN with the average of that specific column.
+isna().sum() Counts total missing values column-wise.
 
-df.replace("-", np.nan): Programmatically converts non-standard missing value placeholders (like dashes) into recognizable NaN objects.
+isna().sum(axis=1) Counts missing values row-wise.
 
-3. Data Transformation & Type Conversion
-pd.to_numeric(..., errors="coerce"): Converts column data types to numbers; invalid parsing results in NaN.
+dropna() Removes rows with missing values.
 
-pd.to_datetime(...): Converts string-based dates into standard Python datetime objects for time-series analysis.
+dropna(axis=1) Removes columns with missing values.
 
-df["column"].str.upper(): Standardizes categorical string data by converting all characters to uppercase (e.g., "cse" to "CSE").
+fillna() Fills missing values with a specified value.
 
-Conclusion
-This notebook demonstrates that effective data preprocessing, specifically through the identification and imputation of missing 
-values and the standardization of data types, is a critical prerequisite for accurate and reliable data analysis.
+replace() Replaces specific values in the dataset.
+
+pd.to_numeric() Converts data to numeric type. errors="coerce" converts invalid values into NaN.
+
+mean() Calculates average of column values.
+
+median() Calculates median value of column.
+
+fillna(mean/median) Used to fill missing numerical values: Mean → for Age Median → for Marks
+
+str.upper() Converts text to uppercase. Used to fix inconsistent formatting in categorical data.
+pd.to_datetime() Converts data into datetime format.
+
+# CONCLUSION 
+In this experiment, we successfully performed data wrangling using Pandas and NumPy. We learned how to:
+Detect and handle missing values Clean inconsistent data Convert data types
